@@ -1,6 +1,6 @@
 # for the part 1 of the challenge, replace the min() function with the max() function. 
 
-input = input.split('\n')
+data = data.split('\n')
 
 def find_most_common(input_list):
     all_dict = {}
@@ -16,4 +16,4 @@ def sum_most_common_values(input_dict):
         input_dict.pop(max_result)
     return result
 
-print(sum_most_common_values(find_most_common(input)))
+print(sum_most_common_values(find_most_common(data)))
