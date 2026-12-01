@@ -1,6 +1,4 @@
-# for the part 1 of the challenge, replace the min() function with the max() function. 
-
-data = data.split('\n')
+data = data.strip().split('\n')
 
 def count_occurrences(input_list):
     all_dict = {}
