@@ -2,18 +2,22 @@
 
 data = data.split('\n')
 
-def find_most_common(input_list):
+def count_occurrences(input_list):
     all_dict = {}
     for i in input_list:
         all_dict[i] = all_dict.get(i, 0) + 1
     return all_dict
 
-def sum_most_common_values(input_dict):
+def multiply_top_ids(counts, n=3, least=False):
+    pick = min if least else max
+    counts = dict(counts)          # kopia, żeby nie psuć oryginału
     result = 1
-    for _ in range(3):
-        max_result = min(input_dict, key=input_dict.get)
-        result *= int(max_result)
-        input_dict.pop(max_result)
+    for _ in range(n):
+        chosen = pick(counts, key=counts.get)
+        result *= int(chosen)
+        counts.pop(chosen)
     return result
 
-print(sum_most_common_values(find_most_common(data)))
+counts = count_occurrences(lines)
+print(multiply_top_ids(counts))              # część 1
+print(multiply_top_ids(counts, least=True))  # część 2
