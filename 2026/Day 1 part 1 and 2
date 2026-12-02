@@ -8,7 +8,7 @@ def count_occurrences(input_list):
 
 def multiply_top_ids(counts, n=3, least=False):
     pick = min if least else max
-    counts = dict(counts)          # kopia, żeby nie psuć oryginału
+    counts = dict(counts)
     result = 1
     for _ in range(n):
         chosen = pick(counts, key=counts.get)
