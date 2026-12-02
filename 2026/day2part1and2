@@ -1,0 +1,31 @@
+with open('input.txt') as f:
+    program = f.read().strip()
+
+def count_occurrences(input_items):
+    all_dict = {}
+    for i in input_items:
+        all_dict[i] = all_dict.get(i, 0) + 1
+    return all_dict
+
+def recreate_program(input_dict):
+    result = ''
+    mask = 'rvbgyo'
+    for m in mask: 
+        result += input_dict.get(m, 0)*m
+    return result
+
+def count_road_length(program):
+    road = 'roygbv' 
+    final_result = 0
+    current = 'r'
+    for color in program:
+        diff = road.index(color) - road.index(current)
+        if diff <= 0:
+            diff += 6
+        final_result += diff
+        current = color
+    return final_result
+
+
+print('Part 1:', count_road_length(program))
+print('Part 2:', count_road_length(recreate_program(count_occurrences(program))))
