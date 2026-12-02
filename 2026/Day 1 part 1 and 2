@@ -1,4 +1,4 @@
-data = data.strip().split('\n')
+lines = data.strip().split('\n')
 
 def count_occurrences(input_list):
     all_dict = {}
