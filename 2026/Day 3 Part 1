@@ -1,0 +1,30 @@
+grid = ''' '''
+grid = grid.strip().split()
+grid_cols = len(grid[0]) #7
+grid_rows = len(grid) # 7
+
+shapes_count = 0
+
+right_corner = 1
+bottom_corner = 1
+cols_to_check = grid_cols-1
+rows_to_check = grid_rows-1
+
+for grid_part in range(grid_cols-1): # (0, 7)
+    for row in range(rows_to_check):
+        for col in range(cols_to_check):
+            if grid[row][col] == '.':
+                continue
+            else:
+                if (
+                    grid[row][col + right_corner] == '#'
+                    and grid[row + bottom_corner][col] == '#' 
+                    and grid[row + bottom_corner][col + right_corner] == '#'
+                    ):
+                    shapes_count += 1
+    right_corner += 1
+    bottom_corner += 1
+    cols_to_check -= 1
+    rows_to_check -= 1
+
+print('result', shapes_count)
